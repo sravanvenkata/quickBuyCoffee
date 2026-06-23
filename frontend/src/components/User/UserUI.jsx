@@ -3,9 +3,10 @@ import Home from "./Home";
 import Cart from "./Cart";
 import OrderPage from "./OrderPage";
 import Payment from "./Payment";
+import { logoutUser } from "../../services/user";
 
 
-function UserUI(){
+function UserUI({ onLogout }){
     const [activePage , setActivePage] = useState('home');
 
     const Pages = {
@@ -26,10 +27,16 @@ function UserUI(){
         {key : 'orderPage' , label : 'Orders'},
     ];
 
+    const handleLogout = () => {
+        logoutUser();
+        onLogout();
+    };
+
     return (
         <div className = " min-h-screen bg-slate-100">
             <div className = " border-b border-slate-100 bg-white px-4 py-4 shadow-sm ">
-                <div className = " mx-auto flex max-w-6xl flex-wrap gap-3 ">
+                <div className = " mx-auto flex max-w-6xl items-center justify-between ">
+                <div className = " flex flex-wrap gap-3 ">
                 {navItems.map((item) => (
                     <button
                     key = {item.key}
@@ -43,6 +50,13 @@ function UserUI(){
                         {item.label}
                     </button>
                 ))}
+                </div>
+                <button
+                    onClick={handleLogout}
+                    className="rounded-full bg-red-500 px-5 py-2 text-sm font-medium text-white transition hover:bg-red-600"
+                >
+                    Logout
+                </button>
                 </div>
             </div>
             <div>

@@ -11,6 +11,11 @@ function App(){
         !!localStorage.getItem('token')
     );
     const user = getCurrentUser();
+    
+    const handleLogout = () => {
+        setIsLoggedIn(false);
+    };
+    
     if(!isLoggedIn){
         return <Auth onAuth = {() => setIsLoggedIn(true)} />;
     }
@@ -19,8 +24,8 @@ function App(){
         <BrowserRouter>
         <Routes>
             {user?.userRole === "admin" ? (
-                <Route path = "/*" element = {<AdminUI/>}/> ) :
-                (<Route path = "/*" element = {<UserUI/>}/>
+                <Route path = "/*" element = {<AdminUI onLogout={handleLogout}/>}/> ) :
+                (<Route path = "/*" element = {<UserUI onLogout={handleLogout}/>}/>
             )}
             <Route path = "*" element = {<Navigate to = "/" replace />}/>
         </Routes>
