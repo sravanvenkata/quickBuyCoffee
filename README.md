@@ -16,7 +16,7 @@ A full-stack e-commerce platform built with React (frontend) and Node.js/Express
 - **Express 5** - Web framework
 - **MongoDB** - Database
 - **Mongoose** - ODM
-- **JWT** - Authentication
+- **Express sessions** - Server-side authentication sessions stored in MongoDB
 - **Bcrypt** - Password hashing
 - **Razorpay** - Payment processing
 - **CORS** - Cross-origin requests
@@ -31,7 +31,7 @@ quikBUY/
 │   ├── .env                   # Environment variables (not committed)
 │   ├── middleware/
 │   │   ├── adminOnly.js       # Admin authorization
-│   │   └── middleauth.js      # JWT authentication
+│   │   └── middleauth.js      # Session authentication
 │   ├── models/
 │   │   ├── Cart.js
 │   │   ├── Orders.js
@@ -86,7 +86,7 @@ npm install
 3. Create a `.env` file with the following variables:
 ```env
 MONGO_URI=your_mongodb_connection_string
-SUPER_SECRET=your_jwt_secret_key
+SESSION_SECRET=your_long_random_session_secret
 TEST_KEY=your_razorpay_key_id
 TEST_SECRET=your_razorpay_key_secret
 CLIENT_URL=http://localhost:5173
@@ -158,7 +158,7 @@ This creates an optimized production build in `frontend/dist/`
 3. Create a new Web Service
 4. Set environment variables in Render dashboard:
    - `MONGO_URI`
-   - `SUPER_SECRET`
+   - `SESSION_SECRET` (a long, random secret used to sign session cookies)
    - `TEST_KEY`
    - `TEST_SECRET`
    - `CLIENT_URL` (your Vercel frontend URL)
@@ -175,7 +175,8 @@ This creates an optimized production build in `frontend/dist/`
 
 ### Authentication
 - `POST /auth/signUp` - Register user
-- `POST /auth/login` - Login user
+- `POST /auth/login` - Login user and create a server-side session
+- `POST /auth/logout` - End the current session
 - `GET /auth/me` - Get current user (protected)
 - `PATCH /auth/users/:userId/role` - Update user role (admin only)
 
@@ -206,7 +207,7 @@ This creates an optimized production build in `frontend/dist/`
 
 ## Features
 
-✅ User authentication with JWT
+✅ User authentication with MongoDB-backed server-side sessions
 ✅ Admin dashboard with order and product management
 ✅ Product catalog with search
 ✅ Shopping cart functionality
@@ -219,7 +220,7 @@ This creates an optimized production build in `frontend/dist/`
 
 - ⚠️ Never commit `.env` files to GitHub
 - Always set environment variables in your hosting platform
-- The `SUPER_SECRET` key is used for JWT signing; keep it secure
+- Keep the `SESSION_SECRET` private and use a strong random value
 - Default admin user can be created using `createAdmin.js` script
 
 ## Development
