@@ -1,20 +1,11 @@
-export const getCurrentUser = () => {
-  const token = localStorage.getItem("token");
-  if (!token) return null;
+import api from "./api";
 
-  try {
-    const payload = JSON.parse(atob(token.split(".")[1]));
-    return {
-      userId: payload.userId,
-      username: payload.username,
-      userRole: payload.role,
-    };
-  } catch {
-    return null;
-  }
+export const getCurrentUser = async () => {
+  const response = await api.get("/auth/me");
+  return response.data;
 };
 
-export const logoutUser = () => {
-  localStorage.removeItem("token");
+export const logoutUser = async () => {
+  await api.post("/auth/logout");
 };
 
