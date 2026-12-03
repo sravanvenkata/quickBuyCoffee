@@ -1,5 +1,6 @@
 const express = require('express');
 const bcrypt = require('bcrypt');
+const jwt = require('jsonwebtoken');
 const User = require('../models/User');
 const authMiddleware = require('../middleware/middleauth');
 const requireAdmin = require('../middleware/adminOnly');
@@ -43,32 +44,20 @@ router.post("/login", async (req, res) => {
     return res.status(400).json({ message: "Invalid credentials" });
   }
 
-  await new Promise((resolve, reject) => {
-    req.session.regenerate((error) => error ? reject(error) : resolve());
-  });
-  req.session.userId = user._id.toString();
-  await new Promise((resolve, reject) => {
-    req.session.save((error) => error ? reject(error) : resolve());
-  });
+  const token = jwt.sign(
+    { userId: user._id, username: user.username, role: user.role },
+    process.env.SUPER_SECRET,
+    { expiresIn: "1d" }
+  );
 
   res.json({
+    token,
     user: {
       id: user._id,
       username: user.username,
       email: user.email,
       role: user.role,
     },
-  });
-});
-
-router.post('/logout', (req, res, next) => {
-  req.session.destroy((error) => {
-    if (error) {
-      return next(error);
-    }
-
-    res.clearCookie('quikbuy.sid', { path: '/' });
-    res.sendStatus(204);
   });
 });
 

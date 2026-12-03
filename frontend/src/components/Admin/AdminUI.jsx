@@ -7,7 +7,6 @@ import { logoutUser } from "../../services/user";
 
 function AdminUI({ onLogout }) {
     const [activePage, setActivePage] = useState("dashboard");
-    const [logoutError, setLogoutError] = useState("");
 
     const pages = {
         dashboard: <Dashboard />,
@@ -21,14 +20,9 @@ function AdminUI({ onLogout }) {
         { key: "viewAll", label: "View All" },
     ];
 
-    const handleLogout = async () => {
-        setLogoutError("");
-        try {
-            await logoutUser();
-            onLogout();
-        } catch (error) {
-            setLogoutError(error.response?.data?.message || "Unable to log out. Please try again.");
-        }
+    const handleLogout = () => {
+        logoutUser();
+        onLogout();
     };
 
     return (
@@ -58,7 +52,6 @@ function AdminUI({ onLogout }) {
                     Logout
                 </button>
             </div>
-            {logoutError && <p role="alert" className="mt-2 text-right text-sm text-red-600">{logoutError}</p>}
         </div>
 
         <div className="mx-auto max-w-6xl px-4 py-6">

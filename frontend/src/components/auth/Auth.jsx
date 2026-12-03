@@ -21,7 +21,8 @@ function Auth({ onAuth }) {
       }
 
       const res = await api.post('/auth/login', { email, password });
-      onAuth(res.data.user);
+      localStorage.setItem('token', res.data.token);
+      onAuth();
     } catch (err) {
       setError(err.response?.data?.message || err.message || 'Something went wrong');
     }
